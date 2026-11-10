@@ -218,6 +218,7 @@ def reroute_segment(segment_start_end, G, TM1_nodes_G_nodes_dict, line_to_be_rer
     network. When a shortest path cannot be found between the initial flooded start/end nodes, incrementally expand the to-reroute segment, try
     rerouting from an earlier start node and/or a later end node. 
     Finally, write out the original flooded start/end node, the actual to-reroute start/end node, and the rerouted path (expressed in TM1 node).
+    Unresolved interior segments are flagged for manual review rather than truncated.
     
     """
 
@@ -235,6 +236,7 @@ def reroute_segment(segment_start_end, G, TM1_nodes_G_nodes_dict, line_to_be_rer
     start_node_seq = line_to_be_rerouted.loc[line_to_be_rerouted['A'] == start_node, 'SEQ'].iloc[0]
     end_node_seq = line_to_be_rerouted.loc[line_to_be_rerouted['B'] == end_node, 'SEQ'].iloc[0]
 
+    rerouted_TM1_nodes = None
     while ((start_node_seq >= 1) & (end_node_seq <= line_to_be_rerouted['SEQ'].max())):
         try:
             logging.debug('rerouting: {}-{}'.format(start_node, end_node))
@@ -250,8 +252,8 @@ def reroute_segment(segment_start_end, G, TM1_nodes_G_nodes_dict, line_to_be_rer
             # logging.debug('rerouted nodes in TM1: {}'.format(rerouted_TM1_nodes))
             rerouted_TM1_nodes = find_shortest_path(start_node, end_node, G, TM1_nodes_G_nodes_dict)
             break
-        except:
-            logging.debug('failed to reroute: {}-{}'.format(start_node, end_node))
+        except (nx.NetworkXNoPath, nx.NodeNotFound, KeyError) as exc:
+            logging.debug('failed to reroute: {}-{}: {}'.format(start_node, end_node, exc))
 
         if end_node_seq < line_to_be_rerouted['SEQ'].max():
             # if the initial rerouting failed to find a path, try rerouting to the end of the immediate next link
@@ -273,8 +275,8 @@ def reroute_segment(segment_start_end, G, TM1_nodes_G_nodes_dict, line_to_be_rer
                 # logging.debug('rerouted nodes in TM1: {}'.format(rerouted_TM1_nodes))
                 rerouted_TM1_nodes = find_shortest_path(start_node, end_node, G, TM1_nodes_G_nodes_dict)
                 break
-            except:
-                logging.debug('failed to reroute: {}-{}'.format(start_node, end_node))
+            except (nx.NetworkXNoPath, nx.NodeNotFound, KeyError) as exc:
+                logging.debug('failed to reroute: {}-{}: {}'.format(start_node, end_node, exc))
                 end_node_seq -= 1
                 end_node = line_to_be_rerouted.loc[line_to_be_rerouted['SEQ'] == end_node_seq, 'B'].iloc[0]
 
@@ -298,8 +300,8 @@ def reroute_segment(segment_start_end, G, TM1_nodes_G_nodes_dict, line_to_be_rer
                 # logging.debug('rerouted nodes in TM1: {}'.format(rerouted_TM1_nodes))
                 rerouted_TM1_nodes = find_shortest_path(start_node, end_node, G, TM1_nodes_G_nodes_dict)
                 break        
-            except:
-                logging.debug('failed to reroute: {}-{}'.format(start_node, end_node))
+            except (nx.NetworkXNoPath, nx.NodeNotFound, KeyError) as exc:
+                logging.debug('failed to reroute: {}-{}: {}'.format(start_node, end_node, exc))
                 start_node_seq += 1
                 start_node = line_to_be_rerouted.loc[line_to_be_rerouted['SEQ'] == start_node_seq, 'A'].iloc[0]
 
@@ -316,12 +318,11 @@ def reroute_segment(segment_start_end, G, TM1_nodes_G_nodes_dict, line_to_be_rer
         elif (end_node_seq < line_to_be_rerouted['SEQ'].max()) & (start_node_seq == 1):
             end_node_seq += 1
             end_node = line_to_be_rerouted.loc[line_to_be_rerouted['SEQ'] == end_node_seq, 'B'].iloc[0]       
-        if (end_node_seq == line_to_be_rerouted['SEQ'].max()) & (start_node_seq == 1):
+        else:
             logging.debug('finally, cannot reroute')
             break
 
-    try:
-        rerouted_TM1_nodes
+    if rerouted_TM1_nodes is not None:
         logging.info('--------finished rerouting segment {}'.format(line_name))
         segment_rerouted = {
             'line': line_name,
@@ -331,7 +332,7 @@ def reroute_segment(segment_start_end, G, TM1_nodes_G_nodes_dict, line_to_be_rer
             'reroute_segment_seq': [start_node_seq, end_node_seq],
             'rerouted': rerouted_TM1_nodes
         }
-    except NameError:
+    else:
         logging.info('--------cannot reroute segment {}'.format(line_name))
         if (original_end_node_seq == line_to_be_rerouted['SEQ'].max()) & (original_start_node_seq != 1):
             segment_rerouted = {
@@ -360,6 +361,18 @@ def reroute_segment(segment_start_end, G, TM1_nodes_G_nodes_dict, line_to_be_rer
                 'reroute_segment_seq': [original_start_node_seq, original_end_node_seq],
                 'rerouted': ['cannot reroute, entire ine']
             }
+        else:
+            segment_rerouted = {
+                'line': line_name,
+                'flooded': segment_start_end,
+                'flood_seq': [original_start_node_seq, original_end_node_seq],
+                'reroute_segment': segment_start_end,
+                'reroute_segment_seq': [original_start_node_seq, original_end_node_seq],
+                'rerouted': ['cannot reroute, interior segment; manual review required']
+            }
+        logging.warning(
+            'Line %s: %s; flooded segment %s, final attempted endpoints %s-%s',
+            line_name, segment_rerouted['rerouted'][0], segment_start_end, start_node, end_node)
     
     return segment_rerouted
 
@@ -639,6 +652,10 @@ def format_for_initDotPy(all_lines_rerouted_final, text_file_path):
                         file_out.write(line)                
                         line = '"""\n'
                         file_out.write(line)
+                else:
+                    file_out.write(
+                        '# MANUAL REVIEW REQUIRED: {} segment {}: {}. No automatic edit generated.\n'.format(
+                            row['line'], row['reroute_segment'], row['rerouted'][0]))
     file_out.close()
 
 def find_nearest_stop(rail_stations_gdf, bus_stops_gdf):
@@ -747,10 +764,10 @@ if __name__ == '__main__':
     # load SLR roadway link flooding (deletion) data
     tm1_link_delete = pd.read_csv(DEL_LINK_FILE)
     logging.info('total {} roadway links tagged as flooded'.format(len(tm1_link_delete[['A', 'B']].drop_duplicates())))
-    logging.info('count deleted links by year and scenario: \n{}'.format(tm1_link_delete.groupby(['SCENARIO', 'YEAR'])['A'].count()))
+    logging.info('count deleted links by year and scenario: \n{}'.format(tm1_link_delete.groupby(['SCENARIO', 'MODELYEAR'])['A'].count()))
     logging.debug(tm1_link_delete.head())
 
-    tm1_link_delete = tm1_link_delete.loc[tm1_link_delete['YEAR'] <= int(YEAR)]
+    tm1_link_delete = tm1_link_delete.loc[tm1_link_delete['MODELYEAR'] <= int(YEAR)]
     logging.info('keep {} roadway links flooded for the current year'.format(tm1_link_delete.shape[0]))
 
     # load pre-SLR roadway links data
@@ -807,7 +824,7 @@ if __name__ == '__main__':
         for linename in links_on_flooded_lines['NAME'].unique():
             logging.info('----rerouting line {}'.format(linename))
             links_on_line = links_on_flooded_lines.loc[links_on_flooded_lines['NAME'] == linename][[
-                'A', 'B', 'SEQ', 'DEL', 'YEAR'
+                'A', 'B', 'SEQ', 'DEL', 'MODELYEAR'
             ]]
             # first, for each line affected, reroute all the segments
             line_rerouted = reroute_line(

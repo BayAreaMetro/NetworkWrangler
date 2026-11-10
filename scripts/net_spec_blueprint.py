@@ -530,6 +530,7 @@ NETWORK_PROJECTS   = collections.OrderedDict()
 # "BPwithoutLocalRegionalPriority",    # aka "BPwithoutT8", committed + Blueprint Transit Projects (T11/12) + Transit Strategies (T2/3/4) + Roadway Projects (T6/7) +   Pricing (T5 ALT, cordons) + Safety (T9/10)
 # "BPwithoutTransitEnhance",           # aka "BPwithoutT11",committed + Blueprint Transit Projects (T12) +    Transit Strategies (T2/3/4) + Roadway Projects (T6/7/8) + Pricing (T5 ALT, cordons) + Safety (T9/10)
 # "BPwithoutTransitExpansion",         # aka "BPwithoutT12",committed + Blueprint Transit Projects (T11) +    Transit Strategies (T2/3/4) + Roadway Projects (T6/7/8) + Pricing (T5 ALT, cordons) + Safety (T9/10)
+# "BPwithoutSLR",                      # aka "BPwithEN1",   Blueprint without SLR (Sea Level Rise) projects
 
 # "Blueprint",                         # committed + Blueprint Transit Projects + Transit Strategies (T2/3/4) + Roadway Projects + Pricing (T5 ALT, cordons) + Safety (T9/10)
 # "Alt1",                              # EIR Alt 1 - Increase transit service, remove some roadway projects

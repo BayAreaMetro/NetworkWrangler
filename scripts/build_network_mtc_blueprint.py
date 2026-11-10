@@ -36,6 +36,7 @@ if __name__ == '__main__':
         "BPwithoutLocalRegionalPriority",    # aka "BPwithoutT8", committed + Blueprint Transit Projects (T11/12) + Transit Strategies (T2/3/4) + Roadway Projects (T6/7) +   Pricing (T5 ALT, cordons) + Safety (T9/10)
         "BPwithoutTransitEnhance",           # aka "BPwithoutT11",committed + Blueprint Transit Projects (T12) +    Transit Strategies (T2/3/4) + Roadway Projects (T6/7/8) + Pricing (T5 ALT, cordons) + Safety (T9/10)
         "BPwithoutTransitExpansion",         # aka "BPwithoutT12",committed + Blueprint Transit Projects (T11) +    Transit Strategies (T2/3/4) + Roadway Projects (T6/7/8) + Pricing (T5 ALT, cordons) + Safety (T9/10)
+        "BPwithoutSLR",                      # aka "BPwithEN1",   Blueprint without SLR (Sea Level Rise) projects
         "Blueprint",                         # committed + Blueprint Transit Projects + Transit Strategies (T2/3/4) + Roadway Projects + Pricing (T5 ALT, cordons) + Safety (T9/10)
         "Alt1",                              # EIR Alt 1 - Increase transit service, remove some roadway projects
         # "Alt2",                            # EIR Alt 2 - no specific network for PBA50+ as it's the same as Blueprint
@@ -294,8 +295,8 @@ if __name__ == '__main__':
             Wrangler.WranglerLogger.info("No applied projects for this year -- skipping output")
             continue
 
-        # Baseline AND YEAR >= 2035 get SLR, covered in next clause
-        if NET_VARIANT!="Baseline" or YEAR<2035:
+        # Baseline or BPwithoutSLR AND YEAR >= 2035 get SLR, covered in next clause
+        if NET_VARIANT not in ["Baseline", "BPwithoutSLR"] or YEAR<2035:
 
             hwypath=os.path.join("..", "BlueprintNetworks", "net_{}_{}".format(YEAR, NET_VARIANT), build_network_mtc.HWY_SUBDIR)
             if not os.path.exists(hwypath): os.makedirs(hwypath)
@@ -339,7 +340,7 @@ if __name__ == '__main__':
                 )
 
         # build the Baseline, with Sea Level Rise effects
-        if NET_VARIANT=="Baseline" and YEAR>=2035:
+        if NET_VARIANT in ["Baseline", "BPwithoutSLR"] and YEAR>=2035:
 
             # Sea Level Rise effects
             # no inundation prior to 2035
