@@ -10,7 +10,8 @@ PROJECT  = "Blueprint"
 PIVOT_YEAR = 2023
 
 # MANDATORY. Set this to be the git tag for checking out network projects.
-TAG = "PBA50plus_Blueprint"  # This is the default tag since this is the netspec for the Blueprint 
+# TAG = "PBA50plus_Blueprint"  # This is the default tag since this is the netspec for the Blueprint 
+TAG = "HEAD"
 
 # roadway attributes to include; used by HighwayNetwork.writeShapefile() and HighwayNetwork.reportDiff()
 ADDITONAL_ROADWAY_ATTRS = [
