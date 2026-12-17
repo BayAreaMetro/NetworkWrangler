@@ -1,4 +1,4 @@
-USAGE = """
+USAGE = r"""
 
 Tagging Network Project local git repository based on project coding version (e.g. Network scenario).
 Example tags: 'PPA', 'dbp', 'STIP', 'PBA50_Blueprint', 'PBA50_NoProject'
@@ -12,7 +12,6 @@ Example call:
 python tag_project_repo.py "PBA50plus_Blueprint" "version used to build PBA50+ Blueprint Network"  "M:\Application\Model One\RTP2025\INPUT_DEVELOPMENT\Networks\BlueprintNetworks_v35\buildnetwork_Blueprint_Blueprint_2025Apr29.221709.info.LOG"
 
 """
-
 
 import git
 import pandas as pd
