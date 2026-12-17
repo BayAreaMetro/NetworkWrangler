@@ -10,7 +10,7 @@ SCENARIO = "Project"
 
 # MANDATORY. Set this to be the git tag for checking out network projects.
 # TAG = "TIP_2027"
-TAG = "HEAD"
+TAG = "TIP2027"
 
 # roadway attributes to include; used by HighwayNetwork.writeShapefile() and HighwayNetwork.reportDiff()
 ADDITONAL_ROADWAY_ATTRS = [
