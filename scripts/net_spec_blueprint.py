@@ -305,12 +305,10 @@ BLUEPRINT_PROJECTS = collections.OrderedDict([
         (2025, {'hwy':[
                         'FBP_MU_029_ACRapid_2025',
                         {'name':'MAJ_Bay_Area_Forward_all',      'kwargs':{'MODELYEAR':'2025'}},
-                        {'name':'MAJ_Sonoma_Frequency_Increase',                                            'kwargs':{'MODELYEAR':'2025'}},
                        ],
                 'trn':[
                         {'name':'GGT_Service_Imp',                                                         'kwargs':{'MODELYEAR':'2025'}},
-                        'FBP_MU_029_ACRapid_2025',  
-                        {'name':'MAJ_Sonoma_Frequency_Increase',                                            'kwargs':{'MODELYEAR':'2025'}},
+                        'FBP_MU_029_ACRapid_2025',
                        ]
         }),
         (2030, {'hwy':[
@@ -350,7 +348,6 @@ BLUEPRINT_PROJECTS = collections.OrderedDict([
                         'SF_110049_Treasure_Island_Congestion_Pricing',
                         'Dumbarton_Bridge_Bus_Service',
                         {'name':'MAJ_SC_VTAVisionaryNetwork',      'kwargs':{'MODELYEAR':'2030'}},
-                        {'name':'MAJ_Sonoma_Frequency_Increase',   'kwargs':{'MODELYEAR':'2030'}},
                         'SON_SMART_to_Healdsburg',
                         {'name':'GGT_Service_Imp',                 'kwargs':{'MODELYEAR':'2030'}},
                         'FBP_MU_049_Caltrain_6TPHPD',
@@ -389,6 +386,7 @@ BLUEPRINT_PROJECTS = collections.OrderedDict([
                         'FBP_SM_027_US101_92_directConnector',
                         'FBP_T5_All_Lane_Tolling',
                         'FBP_CC_045_SanPabloDam_Interchange_Phase2',
+                       {'name':'MAJ_Sonoma_Frequency_Increase',        'kwargs':{'MODELYEAR':'2035'}},
                         {'name':'BP_Vision_Zero', 'kwargs':{'MODELYEAR':'2035'}},
                        ],
                 'trn':[
@@ -474,7 +472,6 @@ BLUEPRINT_PROJECTS = collections.OrderedDict([
                         'FBP_MU_049_Caltrain_8TPHPD',
                          'MAJ_SF_050002_Caltrain_Ext_TransbayTerminal',
                          'FBP_MuniForward_Uncommitted_Rail',
-                        {'name':'MAJ_Sonoma_Frequency_Increase',  'kwargs':{'MODELYEAR':'2040'}},
                        'RRSP_South_East_Waterfront_Transit_Imp',
                        'FBP_SC_042_I280_Downtown_Access_Improvements',
                        ]
