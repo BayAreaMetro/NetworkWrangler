@@ -387,6 +387,7 @@ BLUEPRINT_PROJECTS = collections.OrderedDict([
                         'FBP_T5_All_Lane_Tolling',
                         'FBP_CC_045_SanPabloDam_Interchange_Phase2',
                        {'name':'MAJ_Sonoma_Frequency_Increase',        'kwargs':{'MODELYEAR':'2035'}},
+                        'SON_SMART_to_Cloverdale',
                         {'name':'BP_Vision_Zero', 'kwargs':{'MODELYEAR':'2035'}},
                        ],
                 'trn':[
