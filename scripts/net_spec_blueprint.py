@@ -385,6 +385,7 @@ BLUEPRINT_PROJECTS = collections.OrderedDict([
                         'FBP_CC_045_SanPabloDam_Interchange_Phase2',
                        {'name':'MAJ_Sonoma_Frequency_Increase',        'kwargs':{'MODELYEAR':'2035'}},
                         'SON_SMART_to_Cloverdale',
+                        'HOV_I580WB_Richmond_SanRafael_Bridge',
                         {'name':'BP_Vision_Zero', 'kwargs':{'MODELYEAR':'2035'}},
                        ],
                 'trn':[
