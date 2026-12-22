@@ -400,9 +400,9 @@ BLUEPRINT_PROJECTS = collections.OrderedDict([
                        {'name':'MAJ_Sonoma_Frequency_Increase',        'kwargs':{'MODELYEAR':'2035'}},
                         'SON_SMART_to_Cloverdale',
                         {'name':'GGT_Service_Imp',                     'kwargs':{'MODELYEAR':'2035'}},
-                        'Transform_SeamlessTransit',
                         'BART_Irvington_Infill',
-                        {'name':'EIR_ALT1_IncreaseTransitService',      'kwargs':{'MODELYEAR':'2035', 'min_load':'0.5', 'freq_min': '15', 'freq_fac': '0.5'}, 'variants_include':['Alt1']}
+                        {'name':'EIR_ALT1_IncreaseTransitService',      'kwargs':{'MODELYEAR':'2035', 'min_load':'0.5', 'freq_min': '15', 'freq_fac': '0.5'}, 'variants_include':['Alt1']},
+                        'Transform_SeamlessTransit',
                        ]
         }),
         (2040, {'hwy':[
@@ -457,7 +457,7 @@ BLUEPRINT_PROJECTS = collections.OrderedDict([
                         {'name':'BP_Vision_Zero', 'kwargs':{'MODELYEAR':'2040'}},
                        ],
                 'trn':[
-                       'FBP_AL_021_South_Bay_Connect',
+                        'FBP_AL_021_South_Bay_Connect',
                         'SF_130017_SF_Congestion_Pricing',
                         'FBP_MU_029_ACRapid_2040',
                         'MAJ_BRT030001_BART_to_SanJose',
@@ -472,10 +472,11 @@ BLUEPRINT_PROJECTS = collections.OrderedDict([
                         'FBP_MU_049_Caltrain_8TPHPD',
                          'MAJ_SF_050002_Caltrain_Ext_TransbayTerminal',
                          'FBP_MuniForward_Uncommitted_Rail',
-                       'RRSP_South_East_Waterfront_Transit_Imp',
-                       'FBP_SC_042_I280_Downtown_Access_Improvements',
+                        'RRSP_South_East_Waterfront_Transit_Imp',
+                        'FBP_SC_042_I280_Downtown_Access_Improvements',
                         {'name':'MAJ_SOL070020_I80_I680_SR12_Int_packages_3_4_5', 'kwargs':{'PHASE':'"3"'}},
                         {'name':'MAJ_SOL070020_I80_I680_SR12_Int_packages_3_4_5', 'kwargs':{'PHASE':'"4"'}},
+                        'Transform_SeamlessTransit',
                        ]
         }),
         (2045, {'hwy':[ 
@@ -488,18 +489,19 @@ BLUEPRINT_PROJECTS = collections.OrderedDict([
                         {'name':'BP_Vision_Zero', 'kwargs':{'MODELYEAR':'2045'}},
                        ],
                 'trn':[
-                    {'name':'FBP_SM_020_Regional_Express_Buses', 'kwargs':{'PHASE':"'Phase1_4Routes'"}},
-                    {'name':'FBP_SM_020_Regional_Express_Buses', 'kwargs':{'PHASE':"'Phase2_2Routes'"}},
+                        {'name':'FBP_SM_020_Regional_Express_Buses', 'kwargs':{'PHASE':"'Phase1_4Routes'"}},
+                        {'name':'FBP_SM_020_Regional_Express_Buses', 'kwargs':{'PHASE':"'Phase2_2Routes'"}},
                         'MAJ_RedwoodCity_SF_Ferry',
                         {'name':'FBP_CC_15_23rd_St_BRT',         'kwargs':{'PHASE':'2'}},
                         {'name':'FBP_CC_15_23rd_St_BRT',         'kwargs':{'PHASE':'3'}},
                         'RRSP_E14_Mission_Corridor',
-                       {'name':'FBP_MU_046_ACE_Freq_Inc',       'kwargs':{'MODELYEAR':'2045'}},
+                        {'name':'FBP_MU_046_ACE_Freq_Inc',       'kwargs':{'MODELYEAR':'2045'}},
                         'FBP_SF_012_Geneva_Harney_BRT',
                         {'name':'MAJ_SC_VTAVisionaryNetwork',   'kwargs':{'MODELYEAR':'2045'}},
                         {'name':'Transform_Valley_Link',         'kwargs':{'MODELYEAR': '2045'}},
                         'RRSP_Alameda_Point_Transit_Improvements',
-                        'RRSP_EC_Cap_Imp_ECR_Bus',                
+                        'RRSP_EC_Cap_Imp_ECR_Bus',
+                        'Transform_SeamlessTransit',             
                        ]
         }),
         (2050, {'hwy':[
@@ -508,8 +510,8 @@ BLUEPRINT_PROJECTS = collections.OrderedDict([
                         {'name':'BP_Vision_Zero', 'kwargs':{'MODELYEAR':'2050'}},
                        ],
                 'trn':[
+                        {'name':'EIR_ALT1_IncreaseTransitService',      'kwargs':{'MODELYEAR':'2050', 'min_load':'0.7', 'freq_min': '15', 'freq_fac': '0.35'}, 'variants_include':['Alt1']},
                         'Transform_SeamlessTransit',
-                        {'name':'EIR_ALT1_IncreaseTransitService',      'kwargs':{'MODELYEAR':'2050', 'min_load':'0.7', 'freq_min': '15', 'freq_fac': '0.35'}, 'variants_include':['Alt1']}
                        ]
         })
     ])
